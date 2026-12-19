@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostList from '../components/PostList.astro';
+import { SITE, SECTIONS } from '../config';
+import { getAllPosts, getPosts } from '../lib/posts';
+
+const recent = (await getAllPosts()).slice(0, 8);
+const sections = await Promise.all(
+  (Object.keys(SECTIONS) as (keyof typeof SECTIONS)[]).map(async (key) => ({
+    key,
+    ...SECTIONS[key],
+    posts: (await getPosts(key)).slice(0, 3),
+  }))
+);
+---
+
+<BaseLayout>
+  <h1>{SITE.title}</h1>
+  <p set:html={SITE.intro} />
+
+  <div class="section-heading"><h2>Recent</h2></div>
+  <PostList posts={recent} showSection />
+
+  {sections.map((s) => s.posts.length > 0 && (
+    <>
+      <div class="section-heading">
+        <h2>{s.title}</h2>
+        <a href={`/${s.key}/`}>View all →</a>
+      </div>
+      <PostList posts={s.posts} />
+    </>
+  ))}
+</BaseLayout>

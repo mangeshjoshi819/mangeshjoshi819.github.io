@@ -1,0 +1,55 @@
+---
+// Shared layout for every post in every section.
+// OMSCS and book posts get an extra "fact box" with their course or book details.
+import BaseLayout from './BaseLayout.astro';
+import Tags from '../components/Tags.astro';
+import Stars from '../components/Stars.astro';
+import { SECTIONS } from '../config';
+import { type AnyPost, formatDate, readingTime } from '../lib/posts';
+
+interface Props { post: AnyPost }
+const { post } = Astro.props;
+const { title, description, date, updated, tags, draft } = post.data;
+const section = SECTIONS[post.collection];
+---
+
+<BaseLayout title={title} description={description}>
+  <article>
+    <header class="post-header">
+      <p class="post-meta"><a href={`/${post.collection}/`}>{section.title}</a></p>
+      <h1>{title}{draft && <span class="muted"> (draft)</span>}</h1>
+      <p class="post-meta">
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+        {updated && <>{' · '}updated {formatDate(updated)}</>}
+        {' · '}{readingTime(post.body)} min read
+      </p>
+      <Tags tags={tags} />
+    </header>
+
+    {post.collection === 'omscs' && (
+      <dl class="fact-box">
+        <div><dt>Course</dt><dd>{post.data.course}</dd></div>
+        <div><dt>Semester</dt><dd>{post.data.semester}</dd></div>
+        {post.data.difficulty && <div><dt>Difficulty</dt><dd>{post.data.difficulty} / 5</dd></div>}
+        {post.data.workload && <div><dt>Workload</dt><dd>~{post.data.workload} hrs/week</dd></div>}
+        {post.data.rating && <div><dt>Rating</dt><dd><Stars value={post.data.rating} /></dd></div>}
+        {post.data.grade && <div><dt>Grade</dt><dd>{post.data.grade}</dd></div>}
+      </dl>
+    )}
+
+    {post.collection === 'books' && (
+      <dl class="fact-box">
+        <div><dt>Author</dt><dd>{post.data.author}</dd></div>
+        {post.data.rating && <div><dt>Rating</dt><dd><Stars value={post.data.rating} /></dd></div>}
+        {post.data.link && <div><dt>Link</dt><dd><a href={post.data.link}>Book page ↗</a></dd></div>}
+      </dl>
+    )}
+
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+
+  <hr />
+  <p class="muted"><a href={`/${post.collection}/`}>← All {section.title.toLowerCase()} posts</a></p>
+</BaseLayout>

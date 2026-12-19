@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE, SOCIALS } from '../config';
+---
+
+<BaseLayout title="About">
+  <div class="prose">
+    <h1>About</h1>
+    <p>
+      <!-- Replace this with your own bio. -->
+      I'm {SITE.author}, a software engineer working on payment systems. I'm also working
+      through Georgia Tech's OMSCS program part-time. This site is where I write down what I learn.
+    </p>
+
+    <h2>What I write about</h2>
+    <ul>
+      <li><a href="/omscs/">OMSCS</a>: course reviews, study notes, and tips for each class.</li>
+      <li><a href="/books/">Books</a>: what I read, and what stuck.</li>
+      <li><a href="/tags/payments/">Payments</a>: how money actually moves, and the engineering behind it.</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>
+      Find me on {SOCIALS.filter((s) => s.href.startsWith('http')).map((s, i, arr) => (
+        <><a href={s.href}>{s.label}</a>{i < arr.length - 1 ? ', ' : '.'}</>
+      ))}
+    </p>
+  </div>
+</BaseLayout>

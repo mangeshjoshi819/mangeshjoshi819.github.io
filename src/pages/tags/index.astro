@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Tags from '../../components/Tags.astro';
+import { getAllPosts } from '../../lib/posts';
+
+const counts: Record<string, number> = {};
+for (const post of await getAllPosts()) {
+  for (const tag of post.data.tags) counts[tag] = (counts[tag] ?? 0) + 1;
+}
+const tags = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b));
+---
+
+<BaseLayout title="Tags">
+  <h1>Tags</h1>
+  <Tags tags={tags} counts={counts} />
+</BaseLayout>

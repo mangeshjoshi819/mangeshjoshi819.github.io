@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostList from '../../components/PostList.astro';
+import { SECTIONS } from '../../config';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts('writing');
+// Group by year
+const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
+---
+
+<BaseLayout title={SECTIONS.writing.title} description={SECTIONS.writing.blurb}>
+  <h1>{SECTIONS.writing.title}</h1>
+  <p class="muted">{SECTIONS.writing.blurb}</p>
+  {years.map((year) => (
+    <>
+      <h2 class="year">{year}</h2>
+      <PostList posts={posts.filter((p) => p.data.date.getUTCFullYear() === year)} showDescription />
+    </>
+  ))}
+</BaseLayout>

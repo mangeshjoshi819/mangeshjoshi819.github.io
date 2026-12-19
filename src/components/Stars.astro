@@ -1,0 +1,10 @@
+---
+interface Props { value?: number; max?: number }
+const { value, max = 5 } = Astro.props;
+---
+
+{value != null && (
+  <span class="stars" title={`${value} / ${max}`} aria-label={`${value} out of ${max}`}>
+    {'★'.repeat(Math.round(value))}{'☆'.repeat(max - Math.round(value))}
+  </span>
+)}

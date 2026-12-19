@@ -1,0 +1,25 @@
+---
+import { SECTIONS } from '../config';
+import { type AnyPost, postUrl, formatDate } from '../lib/posts';
+
+interface Props {
+  posts: AnyPost[];
+  showSection?: boolean;      // show "OMSCS" / "Books" label next to each title
+  showDescription?: boolean;
+}
+const { posts, showSection = false, showDescription = false } = Astro.props;
+---
+
+<ul class="post-list">
+  {posts.map((post) => (
+    <li>
+      <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date, 'short')}</time>
+      <span>
+        <a href={postUrl(post)}>{post.data.title}</a>
+        {post.data.draft && <span class="label">draft</span>}
+        {showSection && <span class="label">{SECTIONS[post.collection].title}</span>}
+        {showDescription && post.data.description && <span class="desc">{post.data.description}</span>}
+      </span>
+    </li>
+  ))}
+</ul>

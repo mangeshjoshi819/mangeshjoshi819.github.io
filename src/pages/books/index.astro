@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Stars from '../../components/Stars.astro';
+import { SECTIONS } from '../../config';
+import { getPosts, postUrl, formatDate } from '../../lib/posts';
+
+const posts = await getPosts('books');
+const years = [...new Set(posts.map((p) => p.data.date.getUTCFullYear()))];
+---
+
+<BaseLayout title={SECTIONS.books.title} description={SECTIONS.books.blurb}>
+  <h1>{SECTIONS.books.title}</h1>
+  <p class="muted">{SECTIONS.books.blurb}</p>
+
+  {years.map((year) => (
+    <>
+      <h2 class="year">{year}</h2>
+      <ul class="post-list">
+        {posts.filter((p) => p.data.date.getUTCFullYear() === year).map((p) => (
+          <li>
+            <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date, 'short')}</time>
+            <span>
+              <a href={postUrl(p)}>{p.data.title}</a>
+              <span class="muted"> by {p.data.author}</span>
+              {p.data.draft && <span class="label">draft</span>}
+              <span class="desc"><Stars value={p.data.rating} /></span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+</BaseLayout>
