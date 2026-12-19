@@ -20,16 +20,16 @@ const writing = defineCollection({
   schema: z.object(base),
 });
 
-// One post per OMSCS course.
-const omscs = defineCollection({
-  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/omscs' }),
+// One post per course (OMSCS and any other courses).
+const learning = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/learning' }),
   schema: z.object({
     ...base,
     course: z.string(),                          // e.g. "CS 6200"
     courseName: z.string(),                      // e.g. "Graduate Introduction to Operating Systems"
     semester: z.string(),                        // e.g. "Fall 2025"
     difficulty: z.number().min(1).max(5).optional(),
-    workload: z.number().optional(),             // hours per week
+    workload: z.coerce.string().optional(),      // hours per week: 15 or "20-25"
     rating: z.number().min(1).max(5).optional(),
     grade: z.string().optional(),
   }),
@@ -46,4 +46,4 @@ const books = defineCollection({
   }),
 });
 
-export const collections = { writing, omscs, books };
+export const collections = { writing, learning, books };

@@ -4,12 +4,12 @@ import Stars from '../../components/Stars.astro';
 import { SECTIONS } from '../../config';
 import { getPosts, postUrl } from '../../lib/posts';
 
-const posts = await getPosts('omscs');
+const posts = await getPosts('learning');
 ---
 
-<BaseLayout title={SECTIONS.omscs.title} description={SECTIONS.omscs.blurb}>
-  <h1>{SECTIONS.omscs.title}</h1>
-  <p class="muted">{SECTIONS.omscs.blurb}</p>
+<BaseLayout title={SECTIONS.learning.title} description={SECTIONS.learning.blurb}>
+  <h1>{SECTIONS.learning.title}</h1>
+  <p class="muted">{SECTIONS.learning.blurb}</p>
 
   <div class="table-wrap">
     <table class="data-table">

@@ -228,7 +228,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
   background-color: var(--shiki-dark-bg) !important;
 }
 
-/* ───────────── Tables on list pages (OMSCS) ───────────── */
+/* ───────────── Tables on list pages (Learning) ───────────── */
 .data-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; margin-bottom: 2rem; }
 .data-table th, .data-table td { padding: 0.5rem 0.5rem; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
 .data-table th { color: var(--muted); font-weight: 500; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
@@ -242,4 +242,21 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2.5rem 0; }
   h1 { font-size: 1.65rem; }
   .post-list li { flex-direction: column; gap: 0; }
   .post-list time { flex: none; }
+}
+
+/* ───────────── Profile photo (About page) ─────────────
+   Usage in Markdown: <img class="profile-photo" src="/images/me.jpeg" alt="…" />
+   Text after it wraps beside the photo. Change the width to resize. */
+.profile-photo {
+  float: left;
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  margin: 0.35rem 1.5rem 1rem 0;
+}
+.prose h2 { clear: both; }   /* next section starts below the photo */
+
+@media (max-width: 560px) {
+  .profile-photo { float: none; display: block; margin: 0 auto 1.25rem; }
 }

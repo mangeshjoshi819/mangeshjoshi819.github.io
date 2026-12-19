@@ -3,7 +3,7 @@ import type { SectionKey } from '../config';
 
 export type AnyPost =
   | CollectionEntry<'writing'>
-  | CollectionEntry<'omscs'>
+  | CollectionEntry<'learning'>
   | CollectionEntry<'books'>;
 
 const isPublished = (p: { data: { draft: boolean } }) =>
@@ -22,7 +22,7 @@ export async function getPosts<K extends SectionKey>(section: K) {
 export async function getAllPosts(): Promise<AnyPost[]> {
   const all = await Promise.all([
     getPosts('writing'),
-    getPosts('omscs'),
+    getPosts('learning'),
     getPosts('books'),
   ]);
   return all.flat().sort(byDateDesc);

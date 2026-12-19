@@ -4,7 +4,7 @@ import PostLayout from '../../layouts/PostLayout.astro';
 import { getPosts } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  const posts = await getPosts('omscs');
+  const posts = await getPosts('learning');
   return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
 }
 

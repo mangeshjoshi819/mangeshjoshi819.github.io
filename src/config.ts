@@ -9,18 +9,23 @@ export const SITE = {
   description:
     'Notes on OMSCS courses, books I read, and building payment systems.',
   // Shown on the home page under your name. Plain text or simple HTML.
-  intro: `Hi, I'm Mangesh. I write about what I'm learning in Georgia Tech's
-    <a href="/omscs">OMSCS</a> program, the <a href="/books">books</a> I read, and
-    what I've learned building <a href="/tags/payments">payment systems</a>.`,
-  locale: 'en-US',
+  intro: `<p>Hi, I'm Mangesh Joshi. I am a Senior Product Manager at <a href="https://www.juspay.in/">Juspay</a>. 
+  My have spent last 7 years in work in payments space, spending 2 years at <a href="https://www.mastercard.com/">Mastercard</a> doing payments consulting 
+  and spent last 5 years at <a href="https://www.juspay.in/">Juspay</a> building payment products. I have deep experience in Card Payments, UPI, Wallets,Payment Gateways and Payment Security. 
+  I have built Merchant Acquiring Products like 3DS Server , Card Processor, Payouts and Tokenization. </p>
+  \n
+  <p>Here I write about what I'm learning in Georgia Tech's
+    <a href="/learning">OMSCS</a> program, the <a href="/books">books</a> I read, and
+    what I've learned building <a href="/tags/payments">payment systems</a>.</p>`,
+  locale: 'en-UK',
 };
 
 // Top navigation. Order matters.
 export const NAV = [
   { label: 'Writing', href: '/writing' },
-  { label: 'OMSCS', href: '/omscs' },
+  { label: 'Learning', href: '/learning' },
   { label: 'Books', href: '/books' },
-  { label: 'Tags', href: '/tags' },
+  //{ label: 'Tags', href: '/tags' },
   { label: 'About', href: '/about' },
 ];
 
@@ -37,8 +42,8 @@ export const SECTIONS = {
     title: 'Writing',
     blurb: 'Essays and notes on payments, engineering, and whatever else I\'m thinking about.',
   },
-  omscs: {
-    title: 'OMSCS',
+  learning: {
+    title: 'Learning',
     blurb: 'Course reviews and notes from Georgia Tech\'s Online Master of Science in Computer Science.',
   },
   books: {

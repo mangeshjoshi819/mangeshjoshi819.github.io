@@ -1,5 +1,5 @@
 ---
-title: "CS 6200: Graduate Introduction to Operating Systems"
+title: "CS 7642: Reinforcement Learning"
 description: Course review and tips. A sample OMSCS post you can copy.
 date: 2026-12-10
 course: CS 6200
@@ -9,10 +9,12 @@ difficulty: 3
 workload: 15
 rating: 4
 tags: [omscs, systems, review]
+draft: true
+
 ---
 
 > **Sample post.** The fields at the top (course, semester, difficulty, workload, rating, grade)
-> fill in the summary box above and the table on the [OMSCS page](/omscs/).
+> fill in the summary box above and the table on the [Learning page](/learning/).
 > Copy this file for each course you take.
 
 ## TL;DR

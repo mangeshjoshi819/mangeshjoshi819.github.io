@@ -19,7 +19,7 @@ Add a Markdown file to the right folder. The file name becomes the URL.
 | Section | Folder | URL |
 | --- | --- | --- |
 | Writing (payments, engineering, …) | `src/content/writing/` | `/writing/<file-name>/` |
-| OMSCS course reviews | `src/content/omscs/` | `/omscs/<file-name>/` |
+| Learning (OMSCS course reviews) | `src/content/learning/` | `/learning/<file-name>/` |
 | Books | `src/content/books/` | `/books/<file-name>/` |
 
 The easiest way to start is to copy an existing sample post. Frontmatter fields:
@@ -34,7 +34,7 @@ draft: true                    # visible in `npm run dev` only, never published
 ---
 ```
 
-OMSCS posts also need `course`, `courseName` and `semester`. They can optionally have
+Learning (course) posts also need `course`, `courseName` and `semester`. They can optionally have
 `difficulty` (1–5), `workload` (hrs/week), `rating` (1–5) and `grade`.
 Book posts need `author`, and can optionally have `rating` (1–5) and `link`.
 The full schema is in `src/content.config.ts`. The build fails with a clear message if a field is wrong.
@@ -49,10 +49,10 @@ Images: put them in `public/images/` and reference them as `![alt](/images/foo.p
 | Colours, fonts, column width, dark mode palette | CSS variables at the top of `src/styles/global.css` |
 | Code-block colour theme | `shikiConfig` in `astro.config.mjs` |
 | Page `<head>`, header, footer | `src/layouts/BaseLayout.astro`, `src/components/Header.astro`, `src/components/Footer.astro` |
-| Post page layout (incl. OMSCS/book info box) | `src/layouts/PostLayout.astro` |
+| Post page layout (incl. course/book info box) | `src/layouts/PostLayout.astro` |
 | Home page | `src/pages/index.astro` |
 | About page | `src/pages/about.astro` |
-| Section list pages | `src/pages/{writing,omscs,books}/index.astro` |
+| Section list pages | `src/pages/{writing,learning,books}/index.astro` |
 | Favicon | `public/favicon.svg` |
 
 ### Adding a new section (e.g. "Projects")

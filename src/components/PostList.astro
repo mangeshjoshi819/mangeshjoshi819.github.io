@@ -4,7 +4,7 @@ import { type AnyPost, postUrl, formatDate } from '../lib/posts';
 
 interface Props {
   posts: AnyPost[];
-  showSection?: boolean;      // show "OMSCS" / "Books" label next to each title
+  showSection?: boolean;      // show "Learning" / "Books" label next to each title
   showDescription?: boolean;
 }
 const { posts, showSection = false, showDescription = false } = Astro.props;
